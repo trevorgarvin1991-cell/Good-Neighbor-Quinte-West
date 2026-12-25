@@ -951,6 +951,8 @@ h1 em, h2 em { color: #638369; font-weight: 400; }
 .contact-value { color: var(--color-forest-dark); font-size: .95rem; line-height: 1.5; }
 .contact-value a { overflow-wrap: anywhere; }
 .partner-content .btn { margin-top: 1rem; }
+.partner-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.partner-content .donations-contact { margin-top: 1rem; font-size: .9rem; overflow-wrap: anywhere; }
 .asn-callout { padding: clamp(1.6rem, 3vw, 2.5rem); background: var(--color-forest-dark); border: 0; border-radius: .6rem; color: #e7eee6; box-shadow: none; }
 .asn-callout h3 { color: #fff; font-size: 1.7rem; }
 .asn-callout p, .asn-list { font-size: .93rem; line-height: 1.75; }
