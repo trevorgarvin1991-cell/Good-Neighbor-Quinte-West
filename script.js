@@ -1,107 +1,256 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.primary-navigation');
+/**
+ * The Good Neighbor of Quinte West
+ * Front-end interactions: mobile menu, scroll reveals, and Volunteer Application validation.
+ */
 
-function closeMenu() {
-  menuToggle.setAttribute('aria-expanded', 'false');
-  navigation.classList.remove('is-open');
-}
+document.addEventListener("DOMContentLoaded", () => {
+  /* -------------------------------------------
+   * 1. Mobile Hamburger Menu Toggle
+   * ------------------------------------------- */
+  const navToggle = document.getElementById("navToggle");
+  const primaryNav = document.getElementById("primaryNav");
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  navigation.classList.toggle('is-open', !isOpen);
-});
+  if (navToggle && primaryNav) {
+    navToggle.addEventListener("click", () => {
+      const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isExpanded));
+      primaryNav.classList.toggle("is-open", !isExpanded);
+    });
 
-navigation.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', closeMenu);
-});
+    // Close mobile menu when a nav link is selected
+    primaryNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navToggle.setAttribute("aria-expanded", "false");
+        primaryNav.classList.remove("is-open");
+      });
+    });
 
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeMenu();
-    menuToggle.focus();
-  }
-});
-
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const targetId = link.getAttribute('href');
-    if (targetId === '#') return;
-    const target = document.querySelector(targetId);
-    if (!target) return;
-    event.preventDefault();
-    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
-});
-
-const revealElements = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+    // Close mobile menu on Escape key
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+        navToggle.setAttribute("aria-expanded", "false");
+        primaryNav.classList.remove("is-open");
+        navToggle.focus();
       }
     });
-  }, { threshold: 0.12 });
-  revealElements.forEach((element) => revealObserver.observe(element));
-} else {
-  revealElements.forEach((element) => element.classList.add('is-visible'));
-}
-
-document.querySelector('#copyright-year').textContent = new Date().getFullYear();
-
-const volunteerForm = document.querySelector('#volunteer-form');
-const formStatus = document.querySelector('#form-status');
-
-function escapeHtml(value) {
-  const element = document.createElement('span');
-  element.textContent = value;
-  return element.innerHTML;
-}
-
-function setFieldError(fieldId, message) {
-  const field = document.querySelector(`#${fieldId}`);
-  const error = document.querySelector(`#${fieldId}-error`);
-  if (!field || !error) return;
-  field.setAttribute('aria-invalid', message ? 'true' : 'false');
-  field.setAttribute('aria-describedby', `${fieldId}-error`);
-  error.textContent = message;
-}
-
-volunteerForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-
-  const name = volunteerForm.elements.name;
-  const email = volunteerForm.elements.email;
-  const phone = volunteerForm.elements.phone;
-  const interest = volunteerForm.elements.interest;
-  const message = volunteerForm.elements.message;
-
-  const nameValue = name.value.trim();
-  const emailValue = email.value.trim();
-  const interestValue = interest.value;
-
-  setFieldError('name', nameValue ? '' : 'Please enter your name.');
-  setFieldError('email', emailValue ? (email.validity.valid ? '' : 'Please enter a valid email address.') : 'Please enter your email address.');
-  setFieldError('interest', interestValue ? '' : 'Please choose an area of interest.');
-
-  if (!nameValue || !emailValue || !email.validity.valid || !interestValue) {
-    formStatus.textContent = 'Please complete the required fields above.';
-    volunteerForm.querySelector('[aria-invalid="true"]')?.focus();
-    return;
   }
 
-  const subject = `Volunteer interest: ${interestValue}`;
-  const body = [
-    `Name: ${nameValue}`,
-    `Email: ${emailValue}`,
-    `Phone: ${phone.value.trim() || 'Not provided'}`,
-    `Area of Interest: ${interestValue}`,
-    '',
-    message.value.trim() || 'No additional message provided.'
-  ].join('\n');
-  const mailtoUrl = `mailto:TGNOQW1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  /* -------------------------------------------
+   * 2. Subtle Scroll Reveal Animations
+   * ------------------------------------------- */
+  const revealItems = document.querySelectorAll(".reveal");
 
-  formStatus.innerHTML = `Thank you, ${escapeHtml(nameValue)}. Your interest has been prepared. <a href="${mailtoUrl}">Open your email app to send it</a>.`;
+  if ("IntersectionObserver" in window && revealItems.length > 0) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  /* -------------------------------------------
+   * 3. Volunteer Application Form Validation
+   * ------------------------------------------- */
+  const volunteerForm = document.getElementById("volunteerForm");
+  const formSuccess = document.getElementById("formSuccess");
+  const mailtoFallback = document.getElementById("mailtoFallback");
+  const resetFormBtn = document.getElementById("resetFormBtn");
+
+  const localDate = () => {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now.getTime() - offset).toISOString().split("T")[0];
+  };
+  const volDateInput = document.getElementById("volDate");
+  if (volDateInput && !volDateInput.value) {
+    volDateInput.value = localDate();
+  }
+
+  const fields = {
+    name: {
+      input: document.getElementById("volName"),
+      error: document.getElementById("nameError"),
+      validate: (val) => (val.trim().length >= 2 ? "" : "Please enter your full name."),
+    },
+    address: {
+      input: document.getElementById("volAddress"),
+      error: document.getElementById("addressError"),
+      validate: (val) =>
+        val.trim().length >= 5
+          ? ""
+          : "Please enter your street address, city, province and postal code.",
+    },
+    phone: {
+      input: document.getElementById("volPhone"),
+      error: document.getElementById("phoneError"),
+      validate: (val) =>
+        /^[0-9+\-().\s]{7,20}$/.test(val.trim())
+          ? ""
+          : "Please enter a valid phone number.",
+    },
+    experience: {
+      input: document.getElementById("volExperience"),
+      error: document.getElementById("experienceError"),
+      validate: (val) =>
+        val.trim().length >= 1
+          ? ""
+          : "Please describe your experience, or write 'None.'",
+    },
+    signature: {
+      input: document.getElementById("volSignature"),
+      error: document.getElementById("signatureError"),
+      validate: (val) =>
+        val.trim().length >= 2 ? "" : "Please type your full name as your signature.",
+    },
+    date: {
+      input: volDateInput,
+      error: document.getElementById("dateError"),
+      validate: (val) => (val.trim() ? "" : "Please select today's date."),
+    },
+  };
+
+  const positionsError = document.getElementById("positionsError");
+  const positionsFieldset = positionsError.closest("fieldset");
+  const getCheckedPositions = () =>
+    Array.from(document.querySelectorAll('input[name="positions"]:checked')).map(
+      (cb) => cb.value
+    );
+
+  function validatePositions() {
+    const selected = getCheckedPositions();
+    const message =
+      selected.length > 0 ? "" : "Please select at least one position of interest.";
+    if (positionsError) positionsError.textContent = message;
+    positionsFieldset.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  }
+
+  function validateField(key) {
+    const field = fields[key];
+    if (!field || !field.input) return true;
+    const message = field.validate(field.input.value);
+    field.error.textContent = message;
+    field.input.classList.toggle("input-error", Boolean(message));
+    field.input.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  }
+
+  Object.keys(fields).forEach((key) => {
+    if (!fields[key].input) return;
+    fields[key].input.addEventListener("blur", () => validateField(key));
+    fields[key].input.addEventListener("input", () => {
+      if (fields[key].error.textContent) {
+        validateField(key);
+      }
+    });
+  });
+
+  document.querySelectorAll('input[name="positions"]').forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      if (positionsError && positionsError.textContent) {
+        validatePositions();
+      }
+    });
+  });
+
+  if (volunteerForm && formSuccess && mailtoFallback) {
+    volunteerForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      let isFormValid = true;
+      let firstInvalid = null;
+
+      Object.keys(fields).forEach((key) => {
+        const valid = validateField(key);
+        if (!valid) {
+          isFormValid = false;
+          if (!firstInvalid) firstInvalid = fields[key].input;
+        }
+      });
+
+      const positionsValid = validatePositions();
+      if (!positionsValid) {
+        isFormValid = false;
+        if (!firstInvalid || positionsFieldset.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          firstInvalid = document.querySelector('input[name="positions"]');
+        }
+      }
+
+      if (!isFormValid) {
+        firstInvalid?.focus();
+        return;
+      }
+
+      const name = fields.name.input.value.trim();
+      const address = fields.address.input.value.trim();
+      const phone = fields.phone.input.value.trim();
+      const positions = getCheckedPositions().join(", ");
+      const experience = fields.experience.input.value.trim();
+      const availability =
+        document.getElementById("volAvailability")?.value.trim() || "Not specified";
+      const signature = fields.signature.input.value.trim();
+      const date = fields.date.input.value.trim();
+
+      // Build pre-filled mailto fallback link matching Keith's Volunteer Application
+      const subject = encodeURIComponent(`Volunteer Application - ${name}`);
+      const body = encodeURIComponent(
+        `The Good Neighbour of Quinte West Inc. - Volunteer Application\n\n` +
+          `Full name: ${name}\n` +
+          `Address: ${address}\n` +
+          `Phone number: ${phone}\n\n` +
+          `Position(s) applied for:\n${positions}\n\n` +
+          `Food redistribution experience:\n${experience}\n\n` +
+          `Availability (optional):\n${availability}\n\n` +
+          `Confirmation: I confirm that the information I have provided is accurate.\n` +
+          `Signature: ${signature}\n` +
+          `Date: ${date}\n`
+      );
+
+      mailtoFallback.href = `mailto:TGNOQW1@gmail.com?subject=${subject}&body=${body}`;
+
+      // FUTURE INTEGRATION: Send JSON payload to a backend API or Google Apps Script webhook here
+
+      volunteerForm.hidden = true;
+      formSuccess.hidden = false;
+      formSuccess.focus();
+    });
+  }
+
+  if (resetFormBtn && volunteerForm && formSuccess) {
+    resetFormBtn.addEventListener("click", () => {
+      volunteerForm.reset();
+      if (volDateInput) {
+        volDateInput.value = localDate();
+      }
+      Object.keys(fields).forEach((key) => {
+        if (!fields[key].input) return;
+        fields[key].error.textContent = "";
+        fields[key].input.classList.remove("input-error");
+        fields[key].input.setAttribute("aria-invalid", "false");
+      });
+      if (positionsError) positionsError.textContent = "";
+      positionsFieldset.removeAttribute("aria-invalid");
+      formSuccess.hidden = true;
+      volunteerForm.hidden = false;
+      fields.name.input.focus();
+    });
+  }
+
+  /* -------------------------------------------
+   * 4. Dynamic Footer Year
+   * ------------------------------------------- */
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 });
