@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Good Neighbor of Quinte West is a community-driven food security hub and distribution warehouse supporting residents of Quinte West, Ontario." />
+  <title>The Good Neighbor of Quinte West | Community Food Security Hub</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- 1. Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Opening Announcement">
+    <div class="container announcement-inner">
+      <p>
+        <strong>Soft Opening:</strong> Monday, February 1 &mdash; Join us at 805 Trenton/Frankford Rd, Quinte West.
+        <a href="#visit" class="announcement-link">Hours &amp; Directions &rarr;</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="The Good Neighbor of Quinte West - Home">
+        <img class="brand-mark" src="Logo.png" alt="" width="70" height="76" />
+        <span class="brand-text">
+          <span class="brand-name">The Good Neighbor</span>
+          <span class="brand-sub">of Quinte West</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#mission" class="nav-link">Our Mission</a></li>
+          <li><a href="#visit" class="nav-link">Get Food / Visit</a></li>
+          <li><a href="#partner" class="nav-link">Donate &amp; Partner</a></li>
+          <li><a href="#volunteer" class="nav-link nav-cta">Volunteer</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 3. Hero Section -->
+    <!-- FUTURE INTEGRATION: Add approved facility or community photos when available. -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <span class="eyebrow"><span aria-hidden="true">&#10035;</span> Community food security hub</span>
+          <h1 id="hero-heading">Good food.<br /><em>Good neighbors.</em><br />Stronger together.</h1>
+          <p class="hero-subtext">
+            A community-powered hub connecting our neighbors with nutritious food, local partners, and a little more care around every table.
+          </p>
+          <div class="hero-actions">
+            <a href="#visit" class="btn btn-primary">Find food &amp; visit <span aria-hidden="true">&rarr;</span></a>
+            <a href="#volunteer" class="btn btn-secondary">Get involved <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="hero-support">A place for everyone in <strong>Quinte West, Ontario.</strong></p>
+        </div>
+
+        <div class="hero-art reveal" aria-hidden="true">
+          <div class="art-caption"><span>GROWN WITH CARE</span><strong>Shared with<br />our community.</strong></div>
+          <div class="harvest-photo harvest-photo-produce"><div class="harvest-photo-crop"><img src="mission-family-illustration.jpg" alt="" width="2170" height="725" decoding="async" /></div></div>
+          <div class="harvest-photo harvest-photo-pantry"><div class="harvest-photo-crop"><img src="mission-family-illustration.jpg" alt="" width="2170" height="725" decoding="async" /></div></div>
+          <svg class="harvest-art" viewBox="0 0 540 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="280" cy="247" r="205" fill="#F2EBD8"/>
+            <circle cx="280" cy="247" r="181" stroke="#D6C69F" stroke-width="1.5" stroke-dasharray="3 8"/>
+            <path d="M75 366C112 332 152 333 183 352M413 130C442 119 466 125 481 145" stroke="#C7A550" stroke-width="3" stroke-linecap="round"/>
+            <g stroke="#BD9743" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M124 315C100 273 88 220 92 159M92 211c-14-4-20-13-19-25 12 2 19 10 19 25Zm1-21c11-6 15-15 12-26-10 5-15 14-12 26ZM98 235c-13-2-22-10-24-21 12 0 21 7 24 21Zm3-16c11-6 16-16 13-27-10 5-15 14-13 27Z"/>
+              <path d="M427 316c18-35 27-78 24-123M450 243c13-4 19-12 18-23-11 2-17 10-18 23Zm0-21c-10-5-14-13-12-23 9 4 14 12 12 23Z"/>
+            </g>
+            <path d="M187 275C140 248 112 202 122 163C162 165 195 196 203 245M206 260C169 214 169 151 199 116C237 137 247 196 227 247M321 264C335 200 374 160 420 166C424 214 392 258 342 278" fill="#77966D" stroke="#315B45" stroke-width="3"/>
+            <path d="M128 171C153 201 178 228 205 261M200 122C209 165 216 210 219 255M416 172C379 200 351 235 326 274" stroke="#E8EDDF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M136 274C135 231 167 215 198 238C210 209 249 214 263 246C281 285 257 325 229 352H168C148 332 137 305 136 274Z" fill="#B96843" stroke="#6D4433" stroke-width="3"/>
+            <path d="M190 238C188 226 196 215 207 210M200 219C210 205 225 205 234 212" stroke="#315B45" stroke-width="4" stroke-linecap="round"/>
+            <path d="M235 267C239 234 260 219 282 221C304 219 325 234 329 267C334 311 314 344 282 351C250 344 230 311 235 267Z" fill="#D9A542" stroke="#94702E" stroke-width="3"/>
+            <path d="M282 222C282 209 289 199 300 195M281 222C271 207 260 207 250 211" stroke="#315B45" stroke-width="4" stroke-linecap="round"/>
+            <path d="M324 255C337 230 368 223 392 241C416 259 417 290 400 316C383 341 355 350 332 335C309 320 311 280 324 255Z" fill="#DD7949" stroke="#9E5132" stroke-width="3"/>
+            <path d="M354 238C348 221 355 204 368 194M361 236C367 220 378 214 391 215" stroke="#315B45" stroke-width="4" stroke-linecap="round"/>
+            <path d="M106 313H438L405 409C400 423 388 432 373 432H171C156 432 144 423 139 409L106 313Z" fill="#B38458" stroke="#795333" stroke-width="3"/>
+            <path d="M116 339H428M124 363H420M132 387H412M145 411H399" stroke="#DFB78A" stroke-width="4"/>
+            <path d="M168 316L190 430M218 316L230 431M272 316V431M326 316L314 431M375 316L354 431" stroke="#8E633F" stroke-width="4" opacity=".8"/>
+            <path d="M104 312H440" stroke="#795333" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="102" cy="224" r="5" fill="#D5A744"/><circle cx="440" cy="294" r="6" fill="#D5A744"/>
+            <path d="M419 92V112M409 102H429M90 285V299M83 292H97" stroke="#B6954A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="art-seal"><span>NEIGHBORS</span><strong>helping</strong><span>NEIGHBORS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="quick-bar" aria-label="Plan your visit">
+      <div class="container quick-bar-inner">
+        <div><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></svg></span><p><strong>Come say hello</strong><br />805 Trenton/Frankford Rd</p></div>
+        <div><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><p><strong>Monday &ndash; Friday</strong><br />9:00 AM &ndash; 4:00 PM</p></div>
+        <a href="#visit">Plan your visit <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </aside>
+
+    <!-- 4. Our Food Security Mission (3-Column Cards) -->
+    <section class="section" id="mission" aria-labelledby="mission-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-dark">Rooted in community</span>
+          <h2 id="mission-heading">A little more good<br /><em>on every table.</em></h2>
+          <p class="section-intro">
+            Food security is built on trust, neighbor-to-neighbor respect, and dependable local systems. We bridge the gap between surplus food and the families who need it most.
+          </p>
+          <div class="harvest-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 32 40" fill="none">
+              <path d="M16 5v31M16 15C9 15 7 11 7 7c5 0 8 3 9 8Zm0 7c7 0 9-4 9-8-5 0-8 3-9 8Zm0 5c-7 0-9-4-9-8 5 0 8 3 9 8Zm0 5c7 0 9-4 9-8-5 0-8 3-9 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <article class="mission-feature reveal" aria-labelledby="mission-statement-heading">
+          <img class="mission-logo" src="Logo.png" alt="" width="160" height="175" loading="lazy" decoding="async" />
+          <span class="mission-feature-kicker">Our shared purpose</span>
+          <h3 id="mission-statement-heading">Our Mission</h3>
+          <div class="mission-feature-content">
+            <p>
+              The Good Neighbour of Quinte West Inc. works with and for our community to fight food insecurity throughout Quinte West and, as our capacity grows, in neighbouring communities beyond. We bring people, food, organizations, businesses, farms, food programs and volunteers together to recover good food, move it where it is needed, and make nourishing food easier to access with dignity and care.
+            </p>
+            <blockquote>No one should have to choose between paying a bill and feeding themselves or their family.</blockquote>
+          </div>
+          <img class="mission-family" src="mission-family-illustration.jpg" alt="An older neighbor shares bread with a child and family beside boxes of food." width="2170" height="725" loading="lazy" decoding="async" />
+        </article>
+
+        <div class="card-grid">
+          <article class="mission-card reveal">
+            <svg class="card-produce" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 34c0-7 5-12 11-12 4 0 7 2 11 2s7-2 11-2c6 0 11 5 11 12v5c0 3-2 5-5 5H15c-3 0-5-2-5-5v-5ZM22 30l-3 5m15-7-3 6m14-4-3 5M8 49h48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </div>
+            <h3>Supporting Our Neighbors</h3>
+            <p>
+              Reliable, welcoming food distribution for Quinte West residents. Every visit is grounded in dignity, privacy, and genuine care for our community.
+            </p>
+          </article>
+
+          <article class="mission-card reveal">
+            <svg class="card-produce" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M39 22C31 23 22 31 16 49c-1 4 1 6 5 5 18-6 26-15 27-23l-9-9ZM39 22c-4-5-3-9-1-12 3 2 5 5 5 9 1-5 5-7 9-7 0 5-3 9-9 10M26 36l4 4m4-11 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 3C10 3 4 8 4 16c0 3 2 5 5 5 8 0 13-6 11-18Z" />
+                <path d="M4 21c3-5 7-9 13-13" />
+              </svg>
+            </div>
+            <h3>Fresh &amp; Local Rescue</h3>
+            <p>
+              Partnering with local agencies, grocers, and growers to rescue good surplus food and turn potential waste into fresh nourishment for local tables.
+            </p>
+          </article>
+
+          <article class="mission-card reveal">
+            <svg class="card-produce" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 13v41m0-31c-7 0-11-4-11-10 6 0 10 4 11 10Zm0 8c7 0 11-4 11-10-6 0-10 4-11 10Zm0 5c-7 0-11-4-11-10 6 0 10 4 11 10Zm0 5c7 0 11-4 11-10-6 0-10 4-11 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Community Powered</h3>
+            <p>
+              Driven by local volunteers, transparent operations, and modern warehouse logistics so food moves safely and quickly from donors to households.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. For Residents: Visiting the Hub (Hours & Location Card) -->
+    <section class="section section-alt" id="visit" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="visit-layout">
+          <div class="visit-info reveal">
+            <span class="eyebrow eyebrow-dark">For Residents</span>
+            <h2 id="visit-heading">A warm welcome<br /><em>starts here.</em></h2>
+            <p>
+              Whether you are picking up food for your household or stopping by to learn how our hub works, our doors are open to Quinte West neighbors in a welcoming, accessible space.
+            </p>
+
+            <div class="info-note" role="note">
+              <strong>Opening Update:</strong> We are kicking things off with our <strong>soft opening on Monday, February 1</strong>. Full program schedules and expanded distribution details will continue to grow following our launch.
+            </div>
+
+            <!-- FUTURE INTEGRATION: Insert live pantry inventory status badge or weekly food highlights widget here -->
+          </div>
+
+          <div class="location-card reveal">
+            <h3>Hours &amp; Location</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Address</span>
+                <span class="contact-value">805 Trenton/Frankford Rd<br />Quinte West, ON, Canada</span>
+              </li>
+              <li>
+                <span class="contact-label">Hours of Operation</span>
+                <span class="contact-value">Monday &ndash; Friday, 9:00 AM &ndash; 4:00 PM<br /><span class="muted-small">Closed on statutory holidays</span></span>
+              </li>
+              <li>
+                <span class="contact-label">Office Phone</span>
+                <span class="contact-value"><a href="tel:+13437510554">(343) 7510-554</a></span>
+              </li>
+              <li>
+                <span class="contact-label">Direct Email</span>
+                <span class="contact-value"><a href="mailto:TGNOQW1@gmail.com">TGNOQW1@gmail.com</a></span>
+              </li>
+            </ul>
+
+            <div class="location-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=805+Trenton%2FFrankford+Rd%2C+Quinte+West%2C+ON%2C+Canada"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-full"
+              >
+                Get Directions (Google Maps)
+              </a>
+            </div>
+            <!-- FUTURE INTEGRATION: Embed an interactive map iframe or Leaflet map beneath the directions button -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. For Donors, Partner Agencies & Shippers -->
+    <section class="section" id="partner" aria-labelledby="partner-heading">
+      <div class="container">
+        <div class="partner-grid">
+          <div class="partner-content reveal">
+            <span class="eyebrow eyebrow-dark">Donate &amp; Partner</span>
+            <h2 id="partner-heading">Good food has a<br /><em>better destination.</em></h2>
+            <p>
+              Local farms, grocery stores, food banks, service clubs, and businesses play a vital role in keeping Quinte West fed. We welcome coordinated food donations, surplus rescue pickups, and bulk pallet deliveries to our distribution warehouse.
+            </p>
+            <p>
+              To help our team receive shipments safely and prioritize perishable items, please reach out ahead of time before dropping off large or scheduled deliveries.
+            </p>
+            <div class="partner-actions">
+              <a href="mailto:tgnoqw.donations@gmail.com?subject=Food%20Donation%20Inquiry" class="btn btn-primary">
+                Arrange a Food Donation
+              </a>
+              <a href="mailto:TGNOQW1@gmail.com?subject=Partnership%20Inquiry" class="btn btn-secondary">
+                Discuss a Partnership
+              </a>
+            </div>
+            <p class="donations-contact">Donations: <a href="mailto:tgnoqw.donations@gmail.com">tgnoqw.donations@gmail.com</a></p>
+          </div>
+
+          <!-- Digital ASN / Receiving Callout -->
+          <aside class="asn-callout reveal" aria-labelledby="asn-heading">
+            <svg class="pantry-sprig" viewBox="0 0 90 130" fill="none" aria-hidden="true">
+              <path d="M15 118C32 91 40 62 47 15M38 72C18 69 11 58 11 43c16 0 27 9 27 29Zm5-20c18-4 27-16 27-32-16 3-26 14-27 32ZM29 96C15 94 7 86 6 75c12-1 21 7 23 21Zm6-15c17-2 27-11 29-25-14 0-25 9-29 25Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="asn-badge">Warehouse Receiving Tip</div>
+            <h3 id="asn-heading">Help Us Move Fresh Food Faster</h3>
+            <p>
+              Partner agencies and shippers are encouraged to send shipping documents digitally prior to arrival. Receiving details ahead of time allows our warehouse team to plan cold/dry storage and get perishable food out to residents quickly.
+            </p>
+            <ul class="asn-list">
+              <li><strong>Digital Bills of Lading (BOL)</strong> &amp; pallet counts</li>
+              <li><strong>Packing Lists</strong> noting perishable or chilled items</li>
+              <li><strong>Electronic Advance Shipping Notices (ASNs)</strong> before departure</li>
+            </ul>
+            <p class="asn-footer">
+              Send advance documents to <a href="mailto:TGNOQW1@gmail.com?subject=Advance%20Shipping%20Notice%20(ASN)">TGNOQW1@gmail.com</a>.
+            </p>
+            <!-- FUTURE INTEGRATION: Link to a WMS portal / digital ASN upload form here -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Volunteer Application Form (from The Good Neighbour of Quinte West Inc.) -->
+    <section class="section section-alt" id="volunteer" aria-labelledby="volunteer-heading">
+      <div class="container">
+        <div class="volunteer-layout">
+          <div class="volunteer-intro reveal">
+            <span class="eyebrow eyebrow-dark">Get Involved</span>
+            <h2 id="volunteer-heading">There's a place<br /><em>for you here.</em></h2>
+            <p>
+              From sorting fresh food to lending a hand behind the scenes, every bit of help makes a difference. Complete the application and send it to our team by email.
+            </p>
+            <div class="org-contacts-box">
+              <h3>Organization contacts</h3>
+              <p>The Good Neighbour of Quinte West Inc.</p>
+              <p><strong>Address:</strong> 2253 Frankford Road, Quinte West, ON K0K 2C0</p>
+              <p><strong>Office:</strong> <a href="tel:+13437510554">(343) 7510-554</a></p>
+              <p><strong>Keith Poulin:</strong> <a href="tel:6132436005">613-243-6005</a> | <a href="mailto:Tgnoqw1@gmail.com">Tgnoqw1@gmail.com</a></p>
+              <p><strong>Paul Bartz:</strong> <a href="tel:6139219930">613-921-9930</a> | <a href="mailto:Tgnoqw2@gmail.com">Tgnoqw2@gmail.com</a></p>
+              <p class="muted-small">Not-for-profit business number: 1001803321</p>
+            </div>
+          </div>
+
+          <div class="form-card reveal">
+            <form id="volunteerForm" novalidate>
+              <div class="form-heading">
+                <span class="eyebrow eyebrow-dark">Join our community</span>
+                <h3>Volunteer application</h3>
+                <p>Fields marked <span class="required">*</span> are required.</p>
+              </div>
+              <div class="form-group">
+                <label for="volName">Full name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="volName" name="name" autocomplete="name" required aria-describedby="nameError" placeholder="Your full name" />
+                <span class="error-msg" id="nameError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="volAddress">Street address, city, province and postal code <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="volAddress" name="address" autocomplete="street-address" required aria-describedby="addressError" placeholder="e.g., 123 Main St, Frankford, ON K0K 2C0" />
+                <span class="error-msg" id="addressError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="volPhone">Phone number <span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="volPhone" name="phone" autocomplete="tel" required aria-describedby="phoneError" placeholder="(613) 555-0199" />
+                <span class="error-msg" id="phoneError" aria-live="polite"></span>
+              </div>
+
+              <fieldset class="form-group checkbox-fieldset" aria-describedby="positionsError">
+                <legend>Position(s) applied for <span class="required" aria-hidden="true">*</span></legend>
+                <p class="field-hint">Please check all that interest you.</p>
+                <div class="checkbox-grid">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="positions" value="Food sorting and packing" />
+                    <span>Food sorting and packing</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="positions" value="Warehouse support" />
+                    <span>Warehouse support</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="positions" value="Food distribution" />
+                    <span>Food distribution</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="positions" value="Reception and administration" />
+                    <span>Reception and administration</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="positions" value="Other" />
+                    <span>Other</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="positionsError" aria-live="polite"></span>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="volExperience">Food redistribution experience <span class="required" aria-hidden="true">*</span></label>
+                <p class="field-hint">Please describe any relevant experience, including volunteer or paid work. If you have no experience, you may write &ldquo;None.&rdquo;</p>
+                <textarea id="volExperience" name="experience" rows="4" required aria-describedby="experienceError" placeholder="Describe any relevant experience, or write 'None.'"></textarea>
+                <span class="error-msg" id="experienceError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="volAvailability">Availability <span class="optional">(optional)</span></label>
+                <p class="field-hint">Please list the days or times you are generally available.</p>
+                <textarea id="volAvailability" name="availability" rows="3" placeholder="e.g., Monday and Wednesday mornings, or flexible weekdays"></textarea>
+              </div>
+
+              <div class="signature-box">
+                <p class="signature-statement">
+                  <strong>Volunteer signature:</strong> I confirm that the information I have provided is accurate.
+                </p>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="volSignature">Signature (type full name) <span class="required" aria-hidden="true">*</span></label>
+                    <input type="text" id="volSignature" name="signature" required aria-describedby="signatureError" placeholder="Type your full name" />
+                    <span class="error-msg" id="signatureError" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="volDate">Date <span class="required" aria-hidden="true">*</span></label>
+                    <input type="date" id="volDate" name="date" required aria-describedby="dateError" />
+                    <span class="error-msg" id="dateError" aria-live="polite"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FUTURE INTEGRATION: Wire form submission to a backend endpoint (e.g., Formspree, Google Apps Script, or custom API) -->
+              <button type="submit" class="btn btn-primary btn-full">Prepare application email <span aria-hidden="true">&rarr;</span></button>
+              <p class="form-disclaimer">Next, you'll open your email app to review and send your application.</p>
+            </form>
+
+            <!-- Confirmation Message (Hidden until submit) -->
+            <div id="formSuccess" class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+              <h3>Your application is ready.</h3>
+              <p>
+                Thank you for offering to help! Your application has not been sent yet. Open your email app below, review your details, and send it to our team.
+              </p>
+              <a id="mailtoFallback" href="mailto:TGNOQW1@gmail.com" class="btn btn-primary btn-full">
+                Open Pre-Filled Email to TGNOQW1@gmail.com
+              </a>
+              <button type="button" id="resetFormBtn" class="btn btn-link">Submit another application</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="Logo.png" alt="" width="100" height="110" loading="lazy" />
+        <h2>The Good Neighbor of Quinte West</h2>
+        <p>A community-driven food security hub and distribution warehouse supporting Quinte West residents with dignity and care.</p>
+      </div>
+
+      <div class="footer-details">
+        <h3>Visit &amp; Contact</h3>
+        <p>805 Trenton/Frankford Rd, Quinte West, ON, Canada</p>
+        <p>Monday &ndash; Friday, 9:00 AM &ndash; 4:00 PM (Closed statutory holidays)</p>
+        <p><a href="tel:+13437510554">(343) 7510-554</a></p>
+        <p><a href="mailto:TGNOQW1@gmail.com">TGNOQW1@gmail.com</a></p>
+        <p><a class="footer-facebook" href="https://www.facebook.com/profile.php?id=61596214286282"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="currentColor" /><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.4v8h3.1z" fill="var(--color-forest-dark)" /></svg>Find us on Facebook</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="currentYear">2026</span> The Good Neighbor of Quinte West. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
