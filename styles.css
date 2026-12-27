@@ -1017,9 +1017,24 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .asn-list { padding-left: 1.2rem; }
 .asn-list li::marker { color: var(--color-amber); }
 .volunteer-layout { align-items: start; }
-.org-contacts-box { margin-top: 2rem; background: #fff; border: 1px solid #e4ebe2; border-left: 3px solid var(--color-amber); }
-.org-contacts-box h3 { font-size: 1.2rem; }
+.org-contacts-box { margin-top: 2rem; padding: clamp(1.3rem, 3vw, 2rem); background-color: #163a2d; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 130' fill='none'%3E%3Cpath d='M15 118C32 91 40 62 47 15M38 72C18 69 11 58 11 43c16 0 27 9 27 29Zm5-20c18-4 27-16 27-32-16 3-26 14-27 32ZM29 96C15 94 7 86 6 75c12-1 21 7 23 21Zm6-15c17-2 27-11 29-25-14 0-25 9-29 25Z' stroke='%23f2d57c' stroke-opacity='.14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(145deg, #245b42, #163a2d); background-repeat: no-repeat; background-position: right .75rem top .75rem, center; background-size: 110px auto, cover; border: 0; border-top: 3px solid #d8b456; border-radius: .6rem; color: #eef4ed; box-shadow: 0 18px 45px rgba(32,76,56,.14); }
+.org-contacts-box h3 { margin-bottom: .8rem; color: #fff; font-size: 1.5rem; }
+.org-contacts-box > a, .org-contacts-box > p a { color: #f7e0a2; }
+.org-contacts-box > p a:hover { color: #fff; }
 .org-contacts-box a { overflow-wrap: anywhere; }
+.org-contacts-box .org-contact-label { margin: 1.6rem 0 .75rem; color: #f1d78f; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.org-contact-people { display: grid; gap: .75rem; margin: 0 0 1.2rem; }
+.org-contact-person { min-width: 0; padding: 1.15rem; background: #fffefa; border: 1px solid #e9e4d4; border-radius: .5rem; color: var(--color-text); }
+.org-contact-heading { display: flex; align-items: center; gap: .85rem; }
+.org-contact-monogram { display: grid; flex: 0 0 2.8rem; width: 2.8rem; height: 2.8rem; place-items: center; border: 1px solid #d4bc7c; border-radius: 50%; background: #f7f1df; color: var(--color-forest); font-family: var(--font-serif); font-size: 1rem; }
+.org-contact-founder { display: block; color: #80621f; font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.org-contact-person h4 { margin: .1rem 0 0; color: var(--color-forest-dark); font-size: 1.25rem; }
+.org-contacts-box .org-contact-title { margin: .85rem 0; color: #4f5952; font-size: .86rem; line-height: 1.5; }
+.org-contact-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; padding-top: .75rem; border-top: 1px solid #e9e4d4; font-size: .84rem; font-weight: 700; }
+.org-contact-links a { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; color: var(--color-forest); }
+.org-contact-links a:hover { color: var(--color-amber-hover); }
+.org-contact-links svg { flex: 0 0 1rem; width: 1rem; height: 1rem; }
+.org-contacts-box > .muted-small { color: #d7e5d7; }
 .form-heading { margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid #e8eee6; }
 .form-heading .eyebrow { margin-bottom: .4rem; }
 .form-heading h3 { margin: 0 0 .4rem; font-size: 1.8rem; }
