@@ -16,6 +16,9 @@ const initialItems = [
 const error = document.getElementById("order-error");
 const ready = document.getElementById("order-ready");
 const emailLink = document.getElementById("order-email-link");
+const saveStatus = document.getElementById("order-save-status");
+const retrySave = document.getElementById("retry-order-save");
+let pendingOrder = null;
 
 initialItems.forEach((name, index) => {
   const row = itemTemplate.content.firstElementChild.cloneNode(true);
@@ -29,9 +32,72 @@ document.getElementById("prepare-order").disabled = false;
 function clearStatus() {
   error.textContent = "";
   ready.hidden = true;
+  pendingOrder = null;
+  saveStatus.textContent = "";
+  retrySave.hidden = true;
 }
 form.addEventListener("input", clearStatus);
 form.addEventListener("change", clearStatus);
+
+function showSaveFailure(order) {
+  if (pendingOrder !== order) return;
+  saveStatus.textContent = "Your email draft is ready, but the request could not be saved to the order log. You can still send the email; retry saving this request here.";
+  retrySave.hidden = false;
+}
+
+async function savePendingOrder() {
+  const order = pendingOrder;
+  const config = window.orderDatabaseConfig;
+  if (!order) return;
+
+  retrySave.disabled = true;
+  retrySave.hidden = true;
+  saveStatus.textContent = "Saving your request to the order log...";
+
+  if (!config || !config.url || !config.publishableKey) {
+    console.error("Order logging is not configured.");
+    showSaveFailure(order);
+    retrySave.disabled = false;
+    return;
+  }
+
+  let response;
+  try {
+    response = await fetch(`${config.url}/rest/v1/orders`, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        apikey: config.publishableKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(order),
+    });
+  } catch {
+    console.error("Order log save failed due to a network error.");
+    retrySave.disabled = false;
+    showSaveFailure(order);
+    return;
+  }
+  retrySave.disabled = false;
+
+  if (pendingOrder !== order) return;
+  if (response.status === 409) {
+    saveStatus.textContent = "This request is already recorded in the order log.";
+    return;
+  }
+  if (!response.ok) {
+    console.error("Order log save failed with HTTP status", response.status);
+    showSaveFailure(order);
+    return;
+  }
+
+  saveStatus.textContent = "Your request has been saved to the order log.";
+}
+
+retrySave.addEventListener("click", () => {
+  void savePendingOrder();
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -77,7 +143,7 @@ form.addEventListener("submit", (event) => {
       quantity.focus();
       return;
     }
-    items.push(`- ${item}: ${quantity.value} ${unit.value}`);
+    items.push({ name: item, quantity: Number(quantity.value), unit: unit.value });
   }
   const additional = additionalItems.value.trim();
   if (!items.length && !additional) {
@@ -94,7 +160,7 @@ form.addEventListener("submit", (event) => {
     `Contact: ${contactValue}`,
     "",
     "Requested items:",
-    ...items,
+    ...items.map(({ name: item, quantity, unit }) => `- ${item}: ${quantity} ${unit}`),
   ];
   if (additional) lines.push("", "Additional items:", additional);
   if (pickupNotes.value.trim()) lines.push("", "Pickup notes:", pickupNotes.value.trim());
@@ -107,6 +173,18 @@ form.addEventListener("submit", (event) => {
   }
 
   emailLink.href = url;
+  pendingOrder = {
+    request_id: crypto.randomUUID(),
+    organization_name: name,
+    pickup_date: pickupDate.value,
+    contact: contactValue,
+    items,
+    additional_items: additional,
+    pickup_notes: pickupNotes.value.trim(),
+  };
+  saveStatus.textContent = "Saving your request to the order log...";
+  retrySave.hidden = true;
   ready.hidden = false;
   emailLink.click();
+  void savePendingOrder();
 });

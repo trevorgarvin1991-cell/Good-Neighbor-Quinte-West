@@ -74,6 +74,14 @@
   margin-top: .5rem;
 }
 
+#order-ready p {
+  margin: 0 0 .5rem;
+}
+
+#retry-order-save {
+  margin-top: .25rem;
+}
+
 @media (max-width: 480px) {
   .order-page .form-card {
     padding: 1.25rem;

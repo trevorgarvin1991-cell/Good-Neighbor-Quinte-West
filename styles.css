@@ -762,10 +762,15 @@ textarea:focus {
   margin-bottom: 0.45rem;
 }
 
+.footer-contact-link,
 .footer-facebook {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.footer-contact-link svg {
+  flex: 0 0 20px;
 }
 
 .footer-bottom {

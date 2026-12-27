@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="order.css" />
+  <script src="order-config.js" defer></script>
   <script src="order.js" defer></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
         <h1>Bulk pickup request</h1>
         <p>Tell us what your organization needs. This is a request for staff review, not a confirmed pickup or reservation. Availability may change.</p>
         <div class="info-note" role="note">
-          This form opens a message in your email app. Review it and press Send there. The website does not send or save your request.
+          This form prepares an email and records the request in the order log. Review the draft and press Send in your email app; the website cannot confirm that it was sent.
         </div>
       </div>
 
@@ -86,8 +87,10 @@
         <p id="order-error" class="order-error" role="alert"></p>
         <button id="prepare-order" type="submit" class="btn btn-primary" disabled>Open request email <span aria-hidden="true">&rarr;</span></button>
         <noscript><p>JavaScript is required to prepare the email. You can instead contact <a href="mailto:TGNOQW1@gmail.com">TGNOQW1@gmail.com</a> directly.</p></noscript>
-        <div id="order-ready" class="info-note" role="status" hidden>
-          Your email app should open with the request. Review it and press Send; your request has not been sent or saved by this website.
+        <div id="order-ready" class="info-note" role="region" aria-label="Request status" hidden>
+          <p>Your email app should open with the request. Review it and press Send; the website cannot confirm that it was sent.</p>
+          <p id="order-save-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button id="retry-order-save" type="button" class="btn btn-primary" hidden>Retry saving this request</button>
           <a id="order-email-link" href="mailto:TGNOQW1@gmail.com">Open the prepared email again</a>
         </div>
       </form>
