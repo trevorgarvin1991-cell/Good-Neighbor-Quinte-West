@@ -86,6 +86,10 @@ async function savePendingOrder() {
     saveStatus.textContent = "This request is already recorded in the order log.";
     return;
   }
+  if (response.status === 429) {
+    saveStatus.textContent = "Too many order requests from this network in the past hour. Please try again later.";
+    return;
+  }
   if (!response.ok) {
     console.error("Order log save failed with HTTP status", response.status);
     showSaveFailure(order);

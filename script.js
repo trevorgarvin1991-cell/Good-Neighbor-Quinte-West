@@ -196,6 +196,10 @@ document.addEventListener("DOMContentLoaded", () => {
       volunteerSaveStatus.textContent = "This application is already recorded.";
       return;
     }
+    if (response.status === 429) {
+      volunteerSaveStatus.textContent = "Too many volunteer applications from this network in the past hour. Please try again later.";
+      return;
+    }
     if (!response.ok) {
       console.error("Volunteer application save failed with HTTP status", response.status);
       showVolunteerSaveFailure(application);
