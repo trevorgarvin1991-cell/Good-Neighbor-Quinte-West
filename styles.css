@@ -1003,7 +1003,7 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .location-card h3 { font-size: 1.75rem; margin-bottom: .4rem; }
 .contact-list { gap: 0; margin: 1rem 0 1.5rem; }
 .contact-list li { padding: .9rem 0; border-bottom: 1px solid #edf1eb; }
-.contact-label { margin-bottom: .25rem; color: #748176; font-size: .68rem; letter-spacing: .11em; }
+.contact-label { margin-bottom: .25rem; color: var(--color-text-muted); font-size: .68rem; letter-spacing: .11em; }
 .contact-value { color: var(--color-forest-dark); font-size: .95rem; line-height: 1.5; }
 .contact-value a { overflow-wrap: anywhere; }
 .partner-content .btn { margin-top: 1rem; }
@@ -1023,6 +1023,7 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .org-contacts-box h3 { margin-bottom: .8rem; color: #fff; font-size: 1.5rem; }
 .org-contacts-box > a, .org-contacts-box > p a { color: #f7e0a2; }
 .org-contacts-box > p a:hover { color: #fff; }
+.org-contacts-box > p a:focus-visible { outline-color: #f4d369; }
 .org-contacts-box a { overflow-wrap: anywhere; }
 .org-contacts-box .org-contact-label { margin: 1.6rem 0 .75rem; color: #f1d78f; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .org-contact-people { display: grid; gap: .75rem; margin: 0 0 1.2rem; }
