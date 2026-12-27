@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prepare an organization bulk pickup request for The Good Neighbor of Quinte West." />
+  <title>Organization Pickup Request | The Good Neighbor of Quinte West</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="order.css" />
+  <script src="order.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="brand" aria-label="The Good Neighbor of Quinte West - Home">
+        <img class="brand-mark" src="Logo.png" alt="" width="70" height="76" />
+        <span class="brand-text"><span class="brand-name">The Good Neighbor</span><span class="brand-sub">of Quinte West</span></span>
+      </a>
+      <a href="home.html#visit">Back to warehouse information</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="section section-alt order-page">
+    <div class="container">
+      <div class="order-intro">
+        <span class="eyebrow eyebrow-dark">For organizations</span>
+        <h1>Bulk pickup request</h1>
+        <p>Tell us what your organization needs. This is a request for staff review, not a confirmed pickup or reservation. Availability may change.</p>
+        <div class="info-note" role="note">
+          This form opens a message in your email app. Review it and press Send there. The website does not send or save your request.
+        </div>
+      </div>
+
+      <form id="order-form" class="form-card" action="mailto:TGNOQW1@gmail.com" method="post">
+        <p>Fields marked <span class="required">*</span> are required.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="organization">Organization name <span class="required">*</span></label>
+            <input id="organization" name="organization" type="text" autocomplete="organization" maxlength="100" required />
+          </div>
+          <div class="form-group">
+            <label for="pickup-date">Requested pickup date <span class="required">*</span></label>
+            <input id="pickup-date" name="pickup-date" type="date" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact">Contact email or phone <span class="required">*</span></label>
+          <input id="contact" name="contact" type="text" maxlength="120" required aria-describedby="contact-hint" />
+          <p id="contact-hint" class="field-hint">Provide an email address or phone number so staff can respond.</p>
+        </div>
+
+        <fieldset class="order-items">
+          <legend>Requested items</legend>
+          <p class="field-hint">Example item names are shown in grey. Enter an item name, select a unit and enter a quantity for each item you need.</p>
+          <div id="order-item-list"></div>
+          <template id="order-item-template">
+            <div class="order-item" role="group">
+              <label class="item-name">Item name <input type="text" maxlength="100" /></label>
+              <label class="item-unit">Unit
+                <select>
+                  <option value="">Select</option>
+                  <option value="unit">Unit</option>
+                  <option value="case">Case</option>
+                  <option value="pallet">Pallet</option>
+                </select>
+              </label>
+              <label class="item-quantity">Quantity <input type="number" min="0" max="99999" step="any" inputmode="decimal" /></label>
+            </div>
+          </template>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="additional-items">Additional items <span class="optional">(optional)</span></label>
+          <textarea id="additional-items" rows="3" maxlength="400" aria-describedby="additional-hint"></textarea>
+          <p id="additional-hint" class="field-hint">Include each item, its requested quantity and unit.</p>
+        </div>
+        <div class="form-group">
+          <label for="pickup-notes">Pickup notes <span class="optional">(optional)</span></label>
+          <textarea id="pickup-notes" rows="3" maxlength="400"></textarea>
+        </div>
+        <p id="order-error" class="order-error" role="alert"></p>
+        <button id="prepare-order" type="submit" class="btn btn-primary" disabled>Open request email <span aria-hidden="true">&rarr;</span></button>
+        <noscript><p>JavaScript is required to prepare the email. You can instead contact <a href="mailto:TGNOQW1@gmail.com">TGNOQW1@gmail.com</a> directly.</p></noscript>
+        <div id="order-ready" class="info-note" role="status" hidden>
+          Your email app should open with the request. Review it and press Send; your request has not been sent or saved by this website.
+          <a id="order-email-link" href="mailto:TGNOQW1@gmail.com">Open the prepared email again</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
