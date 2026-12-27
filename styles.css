@@ -851,6 +851,7 @@ textarea:focus {
   --color-text-muted: #526359;
   --color-border: #dce5dc;
   --container-max: 1240px;
+  --botanical-sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 130' fill='none'%3E%3Cpath d='M15 118C32 91 40 62 47 15M38 72C18 69 11 58 11 43c16 0 27 9 27 29Zm5-20c18-4 27-16 27-32-16 3-26 14-27 32ZM29 96C15 94 7 86 6 75c12-1 21 7 23 21Zm6-15c17-2 27-11 29-25-14 0-25 9-29 25Z' stroke='%23f4d369' stroke-opacity='.18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 html { scroll-padding-top: 6rem; }
@@ -865,6 +866,7 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .announcement-bar strong { color: #f4d369; }
 .announcement-link { color: #fff; text-decoration-color: var(--color-amber); }
 .announcement-link:hover { color: #f4d369; }
+.announcement-bar { background-image: var(--botanical-sprig), var(--botanical-sprig); background-repeat: no-repeat; background-position: left 1rem center, right 1rem center; background-size: 1.8rem auto; }
 .site-header { background: rgba(255,255,255,.97); border-color: #edf0ea; }
 .header-inner { min-height: 92px; }
 .brand-mark { display: block; width: 70px; height: 76px; object-fit: contain; background: transparent; border-radius: 0; }
@@ -1017,7 +1019,7 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .asn-list { padding-left: 1.2rem; }
 .asn-list li::marker { color: var(--color-amber); }
 .volunteer-layout { align-items: start; }
-.org-contacts-box { margin-top: 2rem; padding: clamp(1.3rem, 3vw, 2rem); background-color: #163a2d; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 130' fill='none'%3E%3Cpath d='M15 118C32 91 40 62 47 15M38 72C18 69 11 58 11 43c16 0 27 9 27 29Zm5-20c18-4 27-16 27-32-16 3-26 14-27 32ZM29 96C15 94 7 86 6 75c12-1 21 7 23 21Zm6-15c17-2 27-11 29-25-14 0-25 9-29 25Z' stroke='%23f2d57c' stroke-opacity='.14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(145deg, #245b42, #163a2d); background-repeat: no-repeat; background-position: right .75rem top .75rem, center; background-size: 110px auto, cover; border: 0; border-top: 3px solid #d8b456; border-radius: .6rem; color: #eef4ed; box-shadow: 0 18px 45px rgba(32,76,56,.14); }
+.org-contacts-box { margin-top: 2rem; padding: clamp(1.3rem, 3vw, 2rem); background-color: var(--color-forest-dark); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 130' fill='none'%3E%3Cpath d='M15 118C32 91 40 62 47 15M38 72C18 69 11 58 11 43c16 0 27 9 27 29Zm5-20c18-4 27-16 27-32-16 3-26 14-27 32ZM29 96C15 94 7 86 6 75c12-1 21 7 23 21Zm6-15c17-2 27-11 29-25-14 0-25 9-29 25Z' stroke='%23f2d57c' stroke-opacity='.14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(145deg, var(--color-forest), var(--color-forest-dark)); background-repeat: no-repeat; background-position: right .75rem top .75rem, center; background-size: 110px auto, cover; border: 0; border-top: 3px solid #d8b456; border-radius: .6rem; color: #eef4ed; box-shadow: 0 18px 45px rgba(0,49,13,.14); }
 .org-contacts-box h3 { margin-bottom: .8rem; color: #fff; font-size: 1.5rem; }
 .org-contacts-box > a, .org-contacts-box > p a { color: #f7e0a2; }
 .org-contacts-box > p a:hover { color: #fff; }
@@ -1026,7 +1028,7 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .org-contact-people { display: grid; gap: .75rem; margin: 0 0 1.2rem; }
 .org-contact-person { min-width: 0; padding: 1.15rem; background: #fffefa; border: 1px solid #e9e4d4; border-radius: .5rem; color: var(--color-text); }
 .org-contact-heading { display: flex; align-items: center; gap: .85rem; }
-.org-contact-monogram { display: grid; flex: 0 0 2.8rem; width: 2.8rem; height: 2.8rem; place-items: center; border: 1px solid #d4bc7c; border-radius: 50%; background: #f7f1df; color: var(--color-forest); font-family: var(--font-serif); font-size: 1rem; }
+.org-contact-photo { display: block; flex: 0 0 4rem; width: 4rem; height: 4rem; border: 2px solid #d4bc7c; border-radius: 50%; object-fit: cover; object-position: center 34%; box-shadow: 0 3px 10px rgba(0,49,13,.16); }
 .org-contact-founder { display: block; color: #80621f; font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .org-contact-person h4 { margin: .1rem 0 0; color: var(--color-forest-dark); font-size: 1.25rem; }
 .org-contacts-box .org-contact-title { margin: .85rem 0; color: #4f5952; font-size: .86rem; line-height: 1.5; }
@@ -1048,7 +1050,7 @@ textarea { resize: vertical; }
 .checkbox-item { padding: .2rem 0; }
 .signature-box { background: #f6f8f3; }
 .form-success:focus { outline: none; }
-.site-footer { padding-top: 4rem; background: var(--color-forest-dark); }
+.site-footer { padding-top: 4rem; background-color: var(--color-forest-dark); background-image: var(--botanical-sprig), var(--botanical-sprig); background-repeat: no-repeat; background-position: right 1.5rem bottom 3.5rem, left 1.5rem top 1rem; background-size: 5.5rem auto, 3.5rem auto; }
 .footer-inner { padding-bottom: 3rem; }
 .footer-logo { display: block; width: 100px; height: 110px; object-fit: contain; margin-bottom: 1.25rem; }
 .footer-brand h2 { max-width: 24rem; font-size: 1.8rem; }
@@ -1090,6 +1092,7 @@ textarea { resize: vertical; }
 }
 @media (max-width: 480px) {
   .announcement-bar { font-size: .73rem; }
+  .announcement-bar { background-position: left .2rem center, right .2rem center; background-size: 1rem auto; }
   .announcement-link { display: inline-block; }
   .brand-name { font-size: 1.05rem; }
   .hero h1 { font-size: clamp(2.8rem, 12vw, 3.7rem); }
