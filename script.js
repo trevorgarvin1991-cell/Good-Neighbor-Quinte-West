@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showVolunteerSaveFailure(application) {
     if (pendingVolunteerApplication !== application) return;
-    volunteerSaveStatus.textContent = "Your email draft is ready, but the application could not be saved. You can still open the email; retry saving the application here.";
+    volunteerSaveStatus.textContent = "Your email draft may have opened, but the application could not be saved. Retry saving the application here.";
     retryVolunteerSave.hidden = false;
   }
 
@@ -311,6 +311,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       volunteerForm.hidden = true;
       formSuccess.hidden = false;
+      // Navigate to the mailto URL in the submit gesture before async work can block it.
+      window.location.assign(mailtoFallback.href);
       formSuccess.focus();
       void saveVolunteerApplication();
     });
