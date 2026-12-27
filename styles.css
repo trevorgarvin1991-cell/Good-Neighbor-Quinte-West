@@ -731,6 +731,41 @@ textarea:focus {
   margin-bottom: 0.65rem;
 }
 
+.volunteer-consent {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-alt);
+}
+
+.volunteer-consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.volunteer-consent-label input {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--color-forest);
+}
+
+.volunteer-consent .field-hint {
+  margin: 0.6rem 0 0 1.65rem;
+}
+
+.form-success #volunteerSaveStatus {
+  margin: 0.75rem 0;
+}
+
+.form-success #retryVolunteerSave {
+  margin: 0 0 0.75rem;
+}
+
 /* 8. Footer */
 .site-footer {
   background-color: var(--color-forest-dark);

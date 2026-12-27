@@ -65,6 +65,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const formSuccess = document.getElementById("formSuccess");
   const mailtoFallback = document.getElementById("mailtoFallback");
   const resetFormBtn = document.getElementById("resetFormBtn");
+  const volunteerConsent = document.getElementById("volunteerConsent");
+  const consentError = document.getElementById("consentError");
+  const volunteerSaveStatus = document.getElementById("volunteerSaveStatus");
+  const retryVolunteerSave = document.getElementById("retryVolunteerSave");
+  let pendingVolunteerApplication = null;
 
   const localDate = () => {
     const now = new Date();
@@ -135,6 +140,73 @@ document.addEventListener("DOMContentLoaded", () => {
     return !message;
   }
 
+  function validateConsent() {
+    const message = volunteerConsent.checked
+      ? ""
+      : "Please consent to storing your application details for up to one year.";
+    consentError.textContent = message;
+    volunteerConsent.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  }
+
+  function showVolunteerSaveFailure(application) {
+    if (pendingVolunteerApplication !== application) return;
+    volunteerSaveStatus.textContent = "Your email draft is ready, but the application could not be saved. You can still open the email; retry saving the application here.";
+    retryVolunteerSave.hidden = false;
+  }
+
+  async function saveVolunteerApplication() {
+    const application = pendingVolunteerApplication;
+    const config = window.orderDatabaseConfig;
+    if (!application) return;
+
+    retryVolunteerSave.disabled = true;
+    retryVolunteerSave.hidden = true;
+    volunteerSaveStatus.textContent = "Saving your application...";
+
+    if (!config || !config.url || !config.publishableKey) {
+      console.error("Volunteer application logging is not configured.");
+      showVolunteerSaveFailure(application);
+      retryVolunteerSave.disabled = false;
+      return;
+    }
+
+    let response;
+    try {
+      response = await fetch(`${config.url}/rest/v1/volunteer_applications`, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          apikey: config.publishableKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(application),
+      });
+    } catch {
+      console.error("Volunteer application save failed due to a network error.");
+      retryVolunteerSave.disabled = false;
+      showVolunteerSaveFailure(application);
+      return;
+    }
+    retryVolunteerSave.disabled = false;
+
+    if (pendingVolunteerApplication !== application) return;
+    if (response.status === 409) {
+      volunteerSaveStatus.textContent = "This application is already recorded.";
+      return;
+    }
+    if (!response.ok) {
+      console.error("Volunteer application save failed with HTTP status", response.status);
+      showVolunteerSaveFailure(application);
+      return;
+    }
+
+    volunteerSaveStatus.textContent = "Your application has been saved for the organization to review.";
+  }
+
+  volunteerConsent.addEventListener("change", validateConsent);
+
   function validateField(key) {
     const field = fields[key];
     if (!field || !field.input) return true;
@@ -186,6 +258,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
+      const consentValid = validateConsent();
+      if (!consentValid) {
+        isFormValid = false;
+        if (!firstInvalid) firstInvalid = volunteerConsent;
+      }
+
       if (!isFormValid) {
         firstInvalid?.focus();
         return;
@@ -218,17 +296,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mailtoFallback.href = `mailto:TGNOQW1@gmail.com?subject=${subject}&body=${body}`;
 
-      // FUTURE INTEGRATION: Send JSON payload to a backend API or Google Apps Script webhook here
+      pendingVolunteerApplication = {
+        application_id: crypto.randomUUID(),
+        full_name: name,
+        address,
+        phone,
+        positions: getCheckedPositions(),
+        experience,
+        availability: availability === "Not specified" ? "" : availability,
+        signature,
+        signed_date: date,
+        consent: true,
+      };
 
       volunteerForm.hidden = true;
       formSuccess.hidden = false;
       formSuccess.focus();
+      void saveVolunteerApplication();
+    });
+  }
+
+  if (retryVolunteerSave) {
+    retryVolunteerSave.addEventListener("click", () => {
+      void saveVolunteerApplication();
     });
   }
 
   if (resetFormBtn && volunteerForm && formSuccess) {
     resetFormBtn.addEventListener("click", () => {
+      pendingVolunteerApplication = null;
+      volunteerSaveStatus.textContent = "";
+      retryVolunteerSave.hidden = true;
+      retryVolunteerSave.disabled = false;
       volunteerForm.reset();
+      consentError.textContent = "";
+      volunteerConsent.setAttribute("aria-invalid", "false");
       if (volDateInput) {
         volDateInput.value = localDate();
       }

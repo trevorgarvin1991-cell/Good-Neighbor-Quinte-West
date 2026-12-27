@@ -355,19 +355,19 @@
               </div>
               <div class="form-group">
                 <label for="volName">Full name <span class="required" aria-hidden="true">*</span></label>
-                <input type="text" id="volName" name="name" autocomplete="name" required aria-describedby="nameError" placeholder="Your full name" />
+                <input type="text" id="volName" name="name" autocomplete="name" maxlength="120" required aria-describedby="nameError" placeholder="Your full name" />
                 <span class="error-msg" id="nameError" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
                 <label for="volAddress">Street address, city, province and postal code <span class="required" aria-hidden="true">*</span></label>
-                <input type="text" id="volAddress" name="address" autocomplete="street-address" required aria-describedby="addressError" placeholder="e.g., 123 Main St, Frankford, ON K0K 2C0" />
+                <input type="text" id="volAddress" name="address" autocomplete="street-address" maxlength="250" required aria-describedby="addressError" placeholder="e.g., 123 Main St, Frankford, ON K0K 2C0" />
                 <span class="error-msg" id="addressError" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
                 <label for="volPhone">Phone number <span class="required" aria-hidden="true">*</span></label>
-                <input type="tel" id="volPhone" name="phone" autocomplete="tel" required aria-describedby="phoneError" placeholder="(613) 555-0199" />
+                <input type="tel" id="volPhone" name="phone" autocomplete="tel" maxlength="30" required aria-describedby="phoneError" placeholder="(613) 555-0199" />
                 <span class="error-msg" id="phoneError" aria-live="polite"></span>
               </div>
 
@@ -402,14 +402,14 @@
               <div class="form-group">
                 <label for="volExperience">Food redistribution experience <span class="required" aria-hidden="true">*</span></label>
                 <p class="field-hint">Please describe any relevant experience, including volunteer or paid work. If you have no experience, you may write &ldquo;None.&rdquo;</p>
-                <textarea id="volExperience" name="experience" rows="4" required aria-describedby="experienceError" placeholder="Describe any relevant experience, or write 'None.'"></textarea>
+                <textarea id="volExperience" name="experience" rows="4" maxlength="2000" required aria-describedby="experienceError" placeholder="Describe any relevant experience, or write 'None.'"></textarea>
                 <span class="error-msg" id="experienceError" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
                 <label for="volAvailability">Availability <span class="optional">(optional)</span></label>
                 <p class="field-hint">Please list the days or times you are generally available.</p>
-                <textarea id="volAvailability" name="availability" rows="3" placeholder="e.g., Monday and Wednesday mornings, or flexible weekdays"></textarea>
+                <textarea id="volAvailability" name="availability" rows="3" maxlength="1000" placeholder="e.g., Monday and Wednesday mornings, or flexible weekdays"></textarea>
               </div>
 
               <div class="signature-box">
@@ -419,7 +419,7 @@
                 <div class="form-row">
                   <div class="form-group">
                     <label for="volSignature">Signature (type full name) <span class="required" aria-hidden="true">*</span></label>
-                    <input type="text" id="volSignature" name="signature" required aria-describedby="signatureError" placeholder="Type your full name" />
+                    <input type="text" id="volSignature" name="signature" maxlength="120" required aria-describedby="signatureError" placeholder="Type your full name" />
                     <span class="error-msg" id="signatureError" aria-live="polite"></span>
                   </div>
                   <div class="form-group">
@@ -430,17 +430,27 @@
                 </div>
               </div>
 
-              <!-- FUTURE INTEGRATION: Wire form submission to a backend endpoint (e.g., Formspree, Google Apps Script, or custom API) -->
+              <div class="form-group volunteer-consent">
+                <label class="volunteer-consent-label" for="volunteerConsent">
+                  <input type="checkbox" id="volunteerConsent" name="consent" required aria-describedby="volunteerConsentHint consentError" />
+                  <span>I consent to The Good Neighbor of Quinte West storing my application details, including my typed signature, for up to one year so the organization can review my application. Only organization administrators can access it. Preparing the email does not send it.</span>
+                </label>
+                <span class="field-hint" id="volunteerConsentHint">Your application will be automatically deleted after one year.</span>
+                <span class="error-msg" id="consentError" aria-live="polite"></span>
+              </div>
+
               <button type="submit" class="btn btn-primary btn-full">Prepare application email <span aria-hidden="true">&rarr;</span></button>
               <p class="form-disclaimer">Next, you'll open your email app to review and send your application.</p>
             </form>
 
             <!-- Confirmation Message (Hidden until submit) -->
-            <div id="formSuccess" class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            <div id="formSuccess" class="form-success" role="region" aria-label="Application status" tabindex="-1" hidden>
               <h3>Your application is ready.</h3>
               <p>
                 Thank you for offering to help! Your application has not been sent yet. Open your email app below, review your details, and send it to our team.
               </p>
+              <p id="volunteerSaveStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+              <button type="button" id="retryVolunteerSave" class="btn btn-secondary" hidden>Retry saving application</button>
               <a id="mailtoFallback" href="mailto:TGNOQW1@gmail.com" class="btn btn-primary btn-full">
                 Open Pre-Filled Email to TGNOQW1@gmail.com
               </a>
@@ -479,6 +489,7 @@
     </div>
   </footer>
 
+  <script src="order-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
