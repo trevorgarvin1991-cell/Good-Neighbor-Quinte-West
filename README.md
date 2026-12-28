@@ -13,6 +13,10 @@ python -m http.server 8080
 Then visit `http://localhost:8080`.
 Use the local server when testing forms that save to Supabase; browsers may block those requests from a `file://` page.
 
+## Web analytics
+
+Each HTML page loads the Cloudflare Web Analytics beacon. The site uses DNS-only records, so configure Cloudflare Web Analytics for JavaScript snippet installation rather than automatic injection.
+
 ## Files
 
 - `index.html` — semantic page structure
