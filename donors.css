@@ -205,14 +205,6 @@ a.donor-bubble:focus-visible {
   margin-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-.sponsor-tiers a {
-  display: block;
-}
-
-.sponsor-tiers a:focus-visible {
-  outline-offset: 5px;
-}
-
 .sponsor-tiers img {
   display: block;
   width: 100%;
@@ -239,6 +231,7 @@ a.donor-bubble:focus-visible {
 
 .tier-jewels {
   position: absolute;
+  z-index: 1;
   inset: -3px;
   transform: translateY(-4px);
   pointer-events: none;
@@ -318,6 +311,7 @@ a.donor-bubble:focus-visible {
   --ring-deep: #267781;
   --ring-glow: rgba(99, 222, 232, 0.45);
   --ring-ink: #17606a;
+  box-shadow: 0 0 0 2px var(--ring-deep), 0 0 0 4px var(--ring-highlight), 0 0 0 6px var(--ring-deep), 0 0 30px 4px var(--ring-glow);
 }
 
 .donor-bubble[data-tier="gold"] {
@@ -348,8 +342,13 @@ a.donor-bubble[data-tier]:hover {
   box-shadow: 0 0 0 2px var(--ring-deep), 0 0 0 4px var(--ring-highlight), 0 0 0 6px var(--ring-deep), 0 0 30px var(--ring-glow);
 }
 
+a.donor-bubble[data-tier="diamond"]:hover {
+  box-shadow: 0 0 0 2px var(--ring-deep), 0 0 0 4px var(--ring-highlight), 0 0 0 6px var(--ring-deep), 0 0 36px 5px var(--ring-glow);
+}
+
 .donor-tier {
   position: absolute;
+  z-index: 1;
   bottom: -0.75rem;
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--ring-color);
@@ -494,6 +493,26 @@ a.donor-bubble[data-tier]:hover {
 
   .donor-name {
     font-size: 0.86rem;
+  }
+}
+
+@keyframes donor-border-shimmer {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .donor-bubble::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 6px solid transparent;
+    border-radius: 50%;
+    background: conic-gradient(transparent 0 75%, rgba(255, 255, 255, 0.9) 80%, transparent 86% 100%) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: donor-border-shimmer 6s linear infinite;
   }
 }
 

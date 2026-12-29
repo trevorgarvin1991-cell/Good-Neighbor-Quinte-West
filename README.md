@@ -28,7 +28,7 @@ The Battlefield Equipment Rentals logo in `donors/battlefield-equipment.png` is 
 
 To show a confirmed sponsor tier, add `data-tier="diamond"`, `data-tier="gold"`, `data-tier="silver"`, or `data-tier="bronze"` to the donor's `.donor-bubble`, and add a matching visible label such as `<span class="donor-tier">Gold tier</span>`. Include the decorative `.tier-jewels` markup shown on the existing bubbles. Its visible diamond count, the border, and the bubble size follow the tier. Leave the tier and label off for unassigned donors.
 
-The recognition section displays `donors/sponsor-recognition-tiers.jpeg`; selecting it opens the full-size artwork.
+The recognition section displays `donors/sponsor-recognition-tiers.jpeg`.
 
 ## Volunteer application storage
 

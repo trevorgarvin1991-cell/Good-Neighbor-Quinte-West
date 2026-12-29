@@ -920,6 +920,17 @@ h1 em, h2 em { color: #386e3e; font-weight: 400; }
 .btn-primary:hover { background: var(--color-forest-dark); border-color: var(--color-forest-dark); color: #fff; }
 .btn-secondary { background: transparent; color: var(--color-forest); border-color: #a7b9a9; }
 .btn-secondary:hover { background: #edf3eb; border-color: var(--color-forest); color: var(--color-forest-dark); }
+.btn.btn-donors {
+  border-color: #a67b29;
+  background: linear-gradient(110deg, #c99a3f 0%, #f5dc8f 35%, #fff3bf 50%, #f5dc8f 65%, #c99a3f 100%);
+  background-size: 250% 100%;
+  color: #173c26;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 4px 12px rgba(114,78,19,.18);
+}
+.btn.btn-donors:hover {
+  border-color: #79550f;
+  color: #102f1d;
+}
 .btn-link { min-height: 44px; }
 
 .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 86% 58%, #fbf7e9 0, transparent 38%), radial-gradient(ellipse at 5% 0, #f3f8f0 0, transparent 36%), #fff; color: var(--color-text); padding: 4.5rem 0 3.5rem; }
@@ -1102,7 +1113,9 @@ textarea { resize: vertical; }
 @keyframes harvest-settle { from { opacity: .8; transform: translateY(12px) rotate(-2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
 @keyframes produce-settle { from { opacity: .75; transform: translateY(12px) rotate(-10deg); } to { opacity: 1; transform: translateY(0) rotate(-7deg); } }
 @keyframes pantry-settle { from { opacity: .75; transform: translateY(-12px) rotate(10deg); } to { opacity: 1; transform: translateY(0) rotate(7deg); } }
+@keyframes donors-button-shimmer { from { background-position: 100% 0; } to { background-position: -65% 0; } }
 @media (prefers-reduced-motion: no-preference) {
+  .btn.btn-donors { animation: donors-button-shimmer 5s ease-in-out infinite alternate; }
   .reveal.is-visible { animation: rise-in .7s cubic-bezier(.22, 1, .36, 1); }
   .harvest-art { animation: harvest-settle .9s cubic-bezier(.22, 1, .36, 1); }
   .harvest-photo-produce { animation: produce-settle .9s cubic-bezier(.22, 1, .36, 1); }
