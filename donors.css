@@ -497,7 +497,8 @@ a.donor-bubble[data-tier="diamond"]:hover {
 }
 
 @keyframes donor-border-shimmer {
-  to { transform: rotate(360deg); }
+  from { background-position: 100% 0; }
+  to { background-position: -65% 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -507,12 +508,13 @@ a.donor-bubble[data-tier="diamond"]:hover {
     inset: -6px;
     border: 6px solid transparent;
     border-radius: 50%;
-    background: conic-gradient(transparent 0 75%, rgba(255, 255, 255, 0.9) 80%, transparent 86% 100%) border-box;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.9) 50%, transparent 65%) border-box;
+    background-size: 250% 100%;
     -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-    animation: donor-border-shimmer 6s linear infinite;
+    animation: donor-border-shimmer 6s ease-in-out infinite alternate;
   }
 }
 
