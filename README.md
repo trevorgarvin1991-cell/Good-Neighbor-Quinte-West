@@ -22,6 +22,13 @@ Each HTML page loads the Cloudflare Web Analytics beacon. The site uses DNS-only
 - `index.html` — semantic page structure
 - `styles.css` — responsive visual system and accessibility states
 - `script.js` — mobile navigation, smooth scrolling, reveal behavior, and volunteer form handling
+- `donors.html`, `donors.css` — donor recognition page; its images are in `donors/`
+
+The Battlefield Equipment Rentals logo in `donors/battlefield-equipment.png` is sourced from [Battlefield Equipment Rentals](https://www.battlefieldequipment.ca/locations/trenton) and remains their property.
+
+To show a confirmed sponsor tier, add `data-tier="diamond"`, `data-tier="gold"`, `data-tier="silver"`, or `data-tier="bronze"` to the donor's `.donor-bubble`, and add a matching visible label such as `<span class="donor-tier">Gold tier</span>`. Include the decorative `.tier-jewels` markup shown on the existing bubbles. Its visible diamond count, the border, and the bubble size follow the tier. Leave the tier and label off for unassigned donors.
+
+The recognition section displays `donors/sponsor-recognition-tiers.jpeg`; selecting it opens the full-size artwork.
 
 ## Volunteer application storage
 
