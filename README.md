@@ -30,6 +30,8 @@ To show a confirmed sponsor tier, add `data-tier="diamond"`, `data-tier="gold"`,
 
 The recognition section displays `donors/sponsor-recognition-tiers.jpeg`.
 
+To add a volunteer, add their name as an `<li>` in the `.volunteer-list` in `donors.html`.
+
 ## Volunteer application storage
 
 Before enabling volunteer submissions, run `supabase/migrations/20261227010000_create_volunteer_applications.sql` in the project's Supabase SQL Editor. It creates `public.volunteer_applications`, allows anonymous inserts only, and schedules one-year record deletion with `pg_cron`. Expose this table through the Data API without granting public reads or changing the existing `orders` permissions.

@@ -361,6 +361,66 @@ a.donor-bubble[data-tier="diamond"]:hover {
   white-space: nowrap;
 }
 
+.volunteers {
+  position: relative;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  border: 2px solid #a98a45;
+  background: radial-gradient(ellipse at 50% 0, #174a38, #08261d 70%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.volunteers::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(215, 184, 106, 0.55);
+  pointer-events: none;
+}
+
+.volunteers h2 {
+  margin: 0.4rem 0 2rem;
+  color: #ecd18b;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+}
+
+.volunteer-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.volunteer-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: min(100%, 17rem);
+  padding: 1rem 1.75rem;
+  border: 1px solid #8a6b26;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #c99a3f, #fbe9a8 45%, #e6c46d 60%, #b98a32);
+  box-shadow: inset 0 0 0 3px rgba(255, 244, 196, 0.75), inset 0 0 0 4px #8a6b26, 0 8px 18px rgba(0, 0, 0, 0.35);
+  color: #123324;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+}
+
+.volunteer-list li::before,
+.volunteer-list li::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: #6f531a;
+  transform: rotate(45deg);
+}
+
 .donor-cta-card {
   display: flex;
   flex-wrap: wrap;
@@ -514,6 +574,14 @@ a.donor-bubble[data-tier="diamond"]:hover {
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+    animation: donor-border-shimmer 6s ease-in-out infinite alternate;
+  }
+
+  .volunteer-list li {
+    background:
+      linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.85) 50%, transparent 62%) no-repeat,
+      linear-gradient(135deg, #c99a3f, #fbe9a8 45%, #e6c46d 60%, #b98a32);
+    background-size: 250% 100%, 100% 100%;
     animation: donor-border-shimmer 6s ease-in-out infinite alternate;
   }
 }
